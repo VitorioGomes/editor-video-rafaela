@@ -4,7 +4,8 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from .comum import audio, config, duracao, eh_hdr, gravar_json, ler_json, preto, tem_video
+from .comum import (GPU_ENTRADA, GPU_INIT, audio, config, duracao, eh_hdr, filtro_hdr_placa, gravar_json, hdr_na_placa, ler_json,
+                    preto, tem_video)
 
 
 def silencios(video: Path, respiro: float, cauda: float | None, pausa: float | None) -> tuple[list, object, float]:
@@ -136,29 +137,40 @@ def cortar(video: Path, arquivo: Path, saida: Path, respiro: float = 0.16, troca
     bt709 = ",setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709" if hdr else ""
     cor = "" if sem_tratamento or not cfg.get("cor") else f"format=gbrp,{cfg['cor']},"
     voz_f = "" if sem_tratamento or not cfg.get("voz") else f",{cfg['voz']}"
-    ent, fil = [], []
-    for i, (a, b) in enumerate(trechos):
-        ent += ["-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", str(video)]
-        # Fade de milissegundos nas pontas: sem ele, a junção estala.
-        fil.append((f"[{i}:v:0]setpts=PTS-STARTPTS[v{i}];" if com_video else "") +
-                   f"[{i}:a:0]aresample=48000,asetpts=PTS-STARTPTS,"
-                   f"afade=t=in:d=0.006,afade=t=out:st={max(b - a - 0.008, 0):.3f}:d=0.008[a{i}]")
-    n = len(trechos)
-    if com_video:
-        fil.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac];"
-                   f"[vc]fps=30,{hdr}{cor}format=yuv420p,scale=1080:1920:force_original_aspect_ratio=increase,"
-                   f"crop=1080:1920,setsar=1{bt709}[v];[ac]anull{voz_f}[a]")
-        mapa = ["-map", "[v]", "-map", "[a]"]
-    else:
-        fil.append("".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[ac];[ac]anull{voz_f}[a]")
-        ent += preto(sum(b - a for a, b in trechos))
-        mapa = ["-map", f"{n}:v", "-map", "[a]"]
+    giro = hdr_na_placa(video) if hdr else None  # HLG com placa NVIDIA: a conversão vai na placa (comum.py)
     base = saida / "base.mp4"
-    # Quadro-chave frequente: o HyperFrames trava em vídeo com quadros-chave distantes.
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", ";".join(fil), *mapa,
-                    "-c:v", "libx264", "-crf", "17", "-preset", "fast", "-g", "30", "-pix_fmt", "yuv420p",
-                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                    "-c:a", "aac", "-b:a", "256k", str(base)], check=True)
+
+    def comando(placa: bool) -> list:
+        ent, fil = [], []
+        for i, (a, b) in enumerate(trechos):
+            ent += [*(GPU_ENTRADA if placa else []), "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", str(video)]
+            # Fade de milissegundos nas pontas: sem ele, a junção estala.
+            v = ""
+            if com_video:
+                v = (f"[{i}:v:0]{filtro_hdr_placa(1080, 1920, giro)},setpts=PTS-STARTPTS[v{i}];" if placa
+                     else f"[{i}:v:0]setpts=PTS-STARTPTS[v{i}];")
+            fil.append(v + f"[{i}:a:0]aresample=48000,asetpts=PTS-STARTPTS,"
+                           f"afade=t=in:d=0.006,afade=t=out:st={max(b - a - 0.008, 0):.3f}:d=0.008[a{i}]")
+        n = len(trechos)
+        if com_video:
+            # na placa, o vídeo já chega em 1080x1920 e convertido: aqui só o tratamento de cor
+            conv = "" if placa else hdr
+            fil.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac];"
+                       f"[vc]fps=30,{conv}{cor}format=yuv420p,scale=1080:1920:force_original_aspect_ratio=increase,"
+                       f"crop=1080:1920,setsar=1{bt709}[v];[ac]anull{voz_f}[a]")
+            mapa = ["-map", "[v]", "-map", "[a]"]
+        else:
+            fil.append("".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[ac];[ac]anull{voz_f}[a]")
+            ent += preto(sum(b - a for a, b in trechos))
+            mapa = ["-map", f"{n}:v", "-map", "[a]"]
+        # Quadro-chave frequente: o HyperFrames trava em vídeo com quadros-chave distantes.
+        return ["ffmpeg", "-v", "error", "-y", *(GPU_INIT if placa else []), *ent, "-filter_complex", ";".join(fil), *mapa,
+                "-c:v", "libx264", "-crf", "17", "-preset", "fast", "-g", "30", "-pix_fmt", "yuv420p",
+                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                "-c:a", "aac", "-b:a", "256k", str(base)]
+
+    if giro is None or subprocess.run(comando(True)).returncode:
+        subprocess.run(comando(False), check=True)
 
     def novo_tempo(t: float) -> float:
         acumulado = 0.0

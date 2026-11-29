@@ -12,7 +12,8 @@ from pathlib import Path
 from .comum import SISTEMA, audio, config, gravar_json, rel
 
 _modelos: dict = {}
-INSTALAR_PLACA = "python -m pip install torch --index-url https://download.pytorch.org/whl/cu128"
+# o torchvision vai junto, do mesmo lugar: o recorte na placa precisa dele, e pelo pip comum ele trocaria o torch da placa
+INSTALAR_PLACA = "python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128"
 
 
 def placa() -> tuple[bool, bool]:

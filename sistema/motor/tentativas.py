@@ -9,7 +9,8 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from .comum import audio, eh_hdr, gravar_json, ler_json, niveis, rodar, preto, tem_video
+from .comum import (GPU_ENTRADA, GPU_INIT, audio, eh_hdr, filtro_hdr_placa, gravar_json, hdr_na_placa, ler_json, niveis, rodar,
+                    preto, tem_video)
 from .transcricao import ouvir
 
 TAXA = 16000
@@ -169,23 +170,38 @@ def cortar(escolhas: Path, saida: Path) -> None:
     hdr = ("zscale=t=linear:npl=203,tonemap=hable:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,"
            "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,"
            if com_video and eh_hdr(bruto) else "")
-    trechos, ent, fil = faixas(dados, escolhas.parent), [], []
-    for i, (ini, fim) in enumerate(trechos):
-        ent += ["-ss", f"{ini:.3f}", "-to", f"{fim:.3f}", "-i", str(bruto)]
-        fil.append((f"[{i}:v:0]fps=30,{hdr}scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,"
-                    f"setpts=PTS-STARTPTS[v{i}];" if com_video else "") +
-                   f"[{i}:a:0]aresample=48000,asetpts=PTS-STARTPTS,afade=t=in:d=0.008,"
-                   f"afade=t=out:st={max(fim - ini - 0.012, 0):.3f}:d=0.012[a{i}]")
-    n = len(trechos)
-    if com_video:
-        fil.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
-        mapa = ["-map", "[v]", "-map", "[a]"]
+    giro = hdr_na_placa(bruto) if hdr else None  # HLG com placa NVIDIA: a conversão vai na placa (comum.py)
+    trechos = faixas(dados, escolhas.parent)
+
+    def comando(placa: bool) -> list:
+        ent, fil = [], []
+        for i, (ini, fim) in enumerate(trechos):
+            ent += [*(GPU_ENTRADA if placa else []), "-ss", f"{ini:.3f}", "-to", f"{fim:.3f}", "-i", str(bruto)]
+            if not com_video:
+                v = ""
+            elif placa:
+                v = f"[{i}:v:0]{filtro_hdr_placa(1080, 1920, giro)},fps=30,setsar=1,setpts=PTS-STARTPTS[v{i}];"
+            else:
+                v = (f"[{i}:v:0]fps=30,{hdr}scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,"
+                     f"setpts=PTS-STARTPTS[v{i}];")
+            fil.append(v + f"[{i}:a:0]aresample=48000,asetpts=PTS-STARTPTS,afade=t=in:d=0.008,"
+                           f"afade=t=out:st={max(fim - ini - 0.012, 0):.3f}:d=0.012[a{i}]")
+        n = len(trechos)
+        if com_video:
+            fil.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
+            mapa = ["-map", "[v]", "-map", "[a]"]
+        else:
+            fil.append("".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[a]")
+            ent += preto(sum(b - a for a, b in trechos))
+            mapa = ["-map", f"{n}:v", "-map", "[a]"]
+        return ["ffmpeg", "-v", "error", "-y", *(GPU_INIT if placa else []), *ent, "-filter_complex", ";".join(fil), *mapa,
+                "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "30", "-pix_fmt", "yuv420p",
+                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                "-c:a", "aac", "-b:a", "256k", str(saida)]
+
+    onde = ""
+    if giro is not None and subprocess.run(comando(True)).returncode == 0:
+        onde = ", na placa de vídeo"
     else:
-        fil.append("".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[a]")
-        ent += preto(sum(b - a for a, b in trechos))
-        mapa = ["-map", f"{n}:v", "-map", "[a]"]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", ";".join(fil), *mapa,
-                    "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "30", "-pix_fmt", "yuv420p",
-                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                    "-c:a", "aac", "-b:a", "256k", str(saida)], check=True)
-    print(f"{len(trechos)} trechos em {saida}" + (" (convertido do HDR)" if hdr else ""))
+        subprocess.run(comando(False), check=True)
+    print(f"{len(trechos)} trechos em {saida}" + (f" (convertido do HDR{onde})" if hdr else ""))

@@ -135,6 +135,62 @@ def eh_hdr(video: Path) -> bool:
     return r.stdout.strip().splitlines()[0].strip().strip(",") in ("smpte2084", "arib-std-b67") if r.stdout.strip() else False
 
 
+# ---- HDR do celular na placa de vídeo (2026-11-29)
+# A conversão do HDR no processador (zscale + tonemap, quadro 4K) é a parte lenta do corte. Com placa NVIDIA e um
+# ffmpeg com libplacebo, o quadro não sai da placa até estar em 1080x1920 (decodifica, gira, recorta e reduz), e a
+# conversão de cor vira a tabela sistema/cor/hlg-bt709.cube, feita da própria cadeia do processador: a imagem sai igual
+# (erro médio de 2 em 255 nos testes). Só HLG (o iPhone e a maioria dos Android); PQ e quem não tem placa seguem no
+# processador, e qualquer falha também volta para lá. Dois cuidados: o iPhone grava metadado Dolby Vision, que a placa
+# aplicaria e o processador não (apply_dolbyvision=0), e a etiqueta de giro sai (-display_rotation 0), senão o player
+# giraria o vídeo pronto. A tabela é refeita pelo scripts/lut-hlg.py da oficina.
+LUT_HLG = SISTEMA / "cor" / "hlg-bt709.cube"
+HLG_TAGS = "colorspace=bt2020nc:color_primaries=bt2020:color_trc=arib-std-b67:range=tv"
+GPU_INIT = ["-init_hw_device", "cuda=cu", "-init_hw_device", "vulkan=vk@cu", "-filter_hw_device", "vk"]
+GPU_ENTRADA = ["-hwaccel", "cuda", "-hwaccel_device", "cu", "-hwaccel_output_format", "cuda", "-display_rotation", "0"]
+_placa_ok: bool | None = None
+
+
+def _caminho_filtro(p: Path) -> str:
+    return "'" + p.resolve().as_posix().replace(":", "\\:") + "'"
+
+
+def hdr_na_placa(video: Path) -> int | None:
+    """Quartos de volta (no sentido horário) para pôr o vídeo HLG em pé na placa, ou None se ele vai pelo processador."""
+    global _placa_ok
+    if not LUT_HLG.exists() or not shutil.which("nvidia-smi"):
+        return None
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height,color_transfer:stream_side_data=rotation", "-of", "json", str(video)],
+                       capture_output=True, text=True)
+    try:
+        s = json.loads(r.stdout)["streams"][0]
+    except (ValueError, KeyError, IndexError):
+        return None
+    if s.get("color_transfer", "").strip(",") != "arib-std-b67":
+        return None
+    rot = next((d["rotation"] for d in s.get("side_data_list", []) if "rotation" in d), 0)
+    if round(rot) % 90:
+        return None
+    giro = round(-rot / 90) % 4
+    # Só o vídeo já em 9:16 em pé (o vertical do celular): girado 90°, o recorte do libplacebo erra a conta das medidas
+    # (o quadro saiu esticado no teste), então outro formato, que precisaria de recorte, vai pelo processador.
+    w, h = (s["height"], s["width"]) if giro % 2 else (s["width"], s["height"])
+    if abs(w / h - 1080 / 1920) > 0.01:
+        return None
+    if _placa_ok is None:  # uma vez por execução: um quadro de teste pela placa
+        t = subprocess.run(["ffmpeg", "-v", "error", *GPU_INIT, *GPU_ENTRADA, "-i", str(video), "-frames:v", "1",
+                            "-filter_complex", f"[0:v:0]{filtro_hdr_placa(1080, 1920, giro)}", "-f", "null", "-"], capture_output=True)
+        _placa_ok = t.returncode == 0
+    return giro if _placa_ok else None
+
+
+def filtro_hdr_placa(w: int, h: int, giro: int) -> str:
+    """Do quadro HLG na placa (CUDA) ao yuv420p bt709 em w x h, sem recorte (o hdr_na_placa só deixa passar 9:16)."""
+    return (f"hwupload=derive_device=vulkan,libplacebo=w={w}:h={h}:rotate={giro}:apply_dolbyvision=0:{HLG_TAGS}:"
+            f"format=yuv420p10le,hwdownload,format=yuv420p10le,setparams={HLG_TAGS},format=gbrp16le,"
+            f"lut3d=file={_caminho_filtro(LUT_HLG)},format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709")
+
+
 def tem_video(arquivo: Path) -> bool:
     """Áudio sozinho (a voz gravada no celular, para o Motion) vira vídeo preto com a voz."""
     r = rodar(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=codec_type,disposition",

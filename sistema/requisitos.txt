@@ -7,3 +7,5 @@ transformers>=4.40
 # a engenharia reversa: baixar o vídeo de referência e uma peça do separador de voz
 yt-dlp>=2025.1.1
 omegaconf>=2.3
+# o recorte da pessoa na placa de vídeo NVIDIA (lê o modelo do HyperFrames); sem placa, não é usado
+onnx>=1.16

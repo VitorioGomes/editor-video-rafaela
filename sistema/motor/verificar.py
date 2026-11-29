@@ -110,6 +110,17 @@ def verificar() -> None:
     escolha = config()["transcricao"].get("dispositivo", "auto")
     if tem and pronta:
         print("\nPlaca de vídeo NVIDIA: sim, pronta. A transcrição fica mais rápida.")
+        try:
+            import onnx  # noqa: F401
+            import torchvision  # noqa: F401
+            from onnx2torch import convert  # noqa: F401
+            print("Recorte da pessoa na placa: pronto (uns 2 min para 1 min de vídeo, contra uns 10 no processador).")
+        except ImportError:
+            print("Recorte da pessoa na placa: falta biblioteca, e sem ela o recorte roda no processador (uns 10 min para\n"
+                  "1 min de vídeo). Para usar a placa:\n"
+                  f"  {INSTALAR_PLACA.replace('torch torchvision', 'torchvision')}\n"
+                  f"  {sys.executable} -m pip install -r {REQ}\n"
+                  f"  {sys.executable} -m pip install --no-deps -r {rel(SISTEMA / 'requisitos-separador.txt')}")
     elif tem and escolha == "processador":
         print("\nPlaca de vídeo NVIDIA sem as bibliotecas; a pessoa escolheu seguir no processador.")
     elif tem:
