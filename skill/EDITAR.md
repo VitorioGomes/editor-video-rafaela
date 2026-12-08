@@ -68,7 +68,7 @@ Quando pedirem para atualizar o editor, rode `python .ferramenta/sistema/editar.
 
 O clone vai em `.ferramenta/`, dentro de `editor/` (ou direto na pasta em que você foi aberto, se ela estava vazia). Se você clonou em outro lugar, mova para lá. Se já existe uma `editor/` de outro uso, use `editor-de-video/`.
 
-Rode `python .ferramenta/sistema/editar.py verificar`. Ele diz o que falta e o comando de cada coisa, no Windows e no Mac. Instale uma coisa por vez e rode o `verificar` de novo até dar "Tudo pronto". O Blender, que ele mostra como opcional, não é usado aqui: ignore. Depois, `python -m pip install -r .ferramenta/sistema/requisitos.txt` e, separado, `python -m pip install --no-deps -r .ferramenta/sistema/requisitos-separador.txt` (o separador de voz, usado só para montar estilo novo a partir de uma referência; o `--no-deps` impede que ele troque o torch da placa de vídeo). Por fim, `python -m pip install -r .ferramenta/extras/requisitos.txt` (o OpenCV, que segue o rosto dela nos cortes de live).
+Rode `python .ferramenta/sistema/editar.py verificar`. Ele diz o que falta e o comando de cada coisa, no Windows e no Mac. Instale uma coisa por vez e rode o `verificar` de novo até dar "Tudo pronto". O Blender e a voz de IA, que ele mostra como opcionais, não são usados aqui: ignore e não fale deles. Depois, `python -m pip install -r .ferramenta/sistema/requisitos.txt` e, separado, `python -m pip install --no-deps -r .ferramenta/sistema/requisitos-separador.txt` (o separador de voz, usado só para montar estilo novo a partir de uma referência; o `--no-deps` impede que ele troque o torch da placa de vídeo). Por fim, `python -m pip install -r .ferramenta/extras/requisitos.txt` (o OpenCV, que segue o rosto dela nos cortes de live).
 
 - Sem Python, ffmpeg ou Node, **instale você mesmo** com o comando que o `verificar` mostrar (no Windows, pelo `winget`), sem pedir para a pessoa digitar nada; diga só, em uma linha, o que está a instalar (o Python roda o motor, o ffmpeg corta o vídeo, o Node roda o HyperFrames, que desenha o texto e as animações). Depois de instalar, se o comando ainda não for encontrado, feche e abra o terminal (ou use o caminho completo) e rode o `verificar` de novo.
 - **Espaço no disco:** tudo junto (programas e modelos de voz) ocupa uns 10 GB, e cada vídeo em edição ocupa mais uns GB. Se o `verificar` ou o disco mostrar menos de 20 GB livres, avise antes de instalar.
@@ -82,10 +82,40 @@ Rode `python .ferramenta/sistema/editar.py verificar`. Ele diz o que falta e o c
 
 Rode o `comecar` da pasta em que você foi aberto: `python .ferramenta/sistema/editar.py comecar`, ou `python editor/.ferramenta/sistema/editar.py comecar` se o editor ficou numa `editor/`. Ele cria as pastas, o `meu-estilo/` com o `marca.json` e o `regras.md`, deixa as portas de entrada (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) na pasta do editor e, se a pasta está num repositório Git, acrescenta ao `.gitignore` dele os vídeos e a ferramenta. Não mexe no que já existe.
 
-Logo depois, **grave o que já se sabe da Rafaela**, para a primeira transcrição sair certa:
+Logo depois, **grave o que já se sabe da Rafaela**, sem perguntar nada, para a primeira transcrição e o primeiro vídeo saírem certos. O `comecar` é o mesmo do produto e cria os dois arquivos genéricos: troque o conteúdo deles por este, exatamente.
 
-- no `meu-estilo/marca.json`, junte ao que o `comecar` criou: `"transcricao": {"vocabulario": "Rafaela, Terapia SER, Somatic Emotional Reset, Bioreprogramação Somatoemocional, Jornada MIA, Ascensão Áurea, SER PRO, SER ITC, ansiedade, somatoemocional"}`;
-- no "Perfil" do `meu-estilo/regras.md`: terapeuta em Portugal, Terapia SER, públicos (pacientes com ansiedade e terapeutas), tom acolhedor e sem alarme, texto na tela em português de Portugal.
+`meu-estilo/marca.json` (junte ao que já existir, sem apagar):
+
+```json
+{ "transcricao": { "vocabulario": "Rafaela, Terapia SER, Somatic Emotional Reset, Bioreprogramação Somatoemocional, Jornada MIA, Ascensão Áurea, SER PRO, SER ITC, ansiedade, somatoemocional" } }
+```
+
+`meu-estilo/regras.md` (no lugar do que o `comecar` criou, se ainda não tem nenhuma regra com data):
+
+```markdown
+# O meu estilo
+
+O que a IA aprendeu com as correções e as aprovações. Cada linha com a data.
+
+## Perfil
+
+- Rafaela M Silva, terapeuta integrativa em Portugal, criadora da Terapia SER (Bioreprogramação Somatoemocional).
+- Públicos: pacientes (ansiedade, dores físicas e emocionais ligadas à ansiedade) e terapeutas (a formação dela).
+- Tom acolhedor, calmo e sem alarme; linguagem simples. Texto no ecrã em português de Portugal.
+- Estilo padrão: Cortes e Legenda.
+
+## Todos os estilos
+
+## Cortes e Legenda
+
+## Yap
+
+## Títulos Desenhados
+
+## Metade
+
+## Cortes de live
+```
 
 Conte em uma linha: "o que a Rafaela gravar vai em `brutos`; os vídeos para assistir aparecem em `versoes` e os aprovados, em `editados`." Se o `comecar` avisou "BACKUP", diga também: "o gosto dela entra no backup; os vídeos ficam só no computador: guarde os editados num Google Drive ou num disco."
 
