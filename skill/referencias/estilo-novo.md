@@ -4,14 +4,14 @@ A pessoa viu um vídeo com uma edição que ela quer para os dela ("quero editar
 
 ## 1. Igual ou inspirado
 
-Antes de tudo, pergunte: **"Quer igual a esse, ou pegar a ideia com as suas cores e fontes?"**
+**Não pergunte.** O padrão é **inspirado**; **igual** só quando quem mandou a referência disser que quer igual.
 
 - **Inspirado** (o que a maioria quer): vem da referência o jeito de editar (onde o texto fica, como entra, o ritmo, o que ilustra cada frase, o som). As cores e as fontes são as da marca dela, do `meu-estilo/marca.json`.
 - **Igual**: vêm também as cores, o tipo de letra (a fonte do Google Fonts mais parecida) e a composição de cada tela.
 
 Nos dois casos, o que aparece na tela sai do vídeo dela, da fala dela. Nunca use o nome, o logo, o personagem ou a cara da marca de outra pessoa.
 
-**Meme, cena de filme, GIF de reação, print real:** o sistema não traz nada disso, e não é seu pegar da internet. Se a referência depende deles, conte à pessoa antes de editar e deixe ela escolher: ela manda os clipes e prints dela (o print real do resultado dela convence mais que um cartão desenhado), ou você troca por algo desenhado (janela, emoji, ilustração), sabendo que fica menos engraçado. Emoji sai com a cara da fonte do computador (no Mac é diferente do Windows).
+**Meme, cena de filme, GIF de reação, print real:** o sistema não traz nada disso, e não é seu pegar da internet. Se a referência depende deles, troque por algo desenhado (janela, emoji, ilustração) sem perguntar, e diga junto da entrega que, se mandarem os clipes ou prints dela, eles entram no lugar (o print real convence mais que um cartão desenhado). Emoji sai com a cara da fonte do computador (no Mac é diferente do Windows).
 
 Peça **2 ou 3 vídeos** do mesmo estilo, se ela tiver: com um só, não dá para separar o que é estilo do que é só daquele vídeo.
 
