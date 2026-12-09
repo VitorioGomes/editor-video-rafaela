@@ -230,7 +230,11 @@ Mandaram um vídeo de outra pessoa com uma edição de que gostaram: monte o est
 
 ## Aprender com cada correção
 
-Isto é o que faz o editor ficar com a cara da Rafaela. Toda vez que corrigirem algo:
+Isto é o que faz o editor ficar com a cara da Rafaela.
+
+**Correção do vídeo não é mudança de estilo** (Vitório, 2026-12-09). Corrigir o vídeo é tirar um corte, trocar uma palavra, subir a legenda que cobre a boca, refazer um título: isso faz-se e guarda-se. **Pedido para mudar o jeito de um estilo** (um elemento que o estilo não tem, outro layout, ecrã dividido, outra legenda, outra fonte) **não se aplica sozinho:** diga, com calma, que o estilo fica como está para todo vídeo sair igual e mais depressa, e que um jeito novo vira um **estilo novo**: basta mandar um vídeo de referência (ver "Estilos novos"). As mudanças nos estilos que vêm prontos são feitas pelo Vitório. Se insistirem num vídeo só, faça nesse vídeo e não guarde como regra.
+
+Toda vez que corrigirem algo no vídeo:
 
 1. Corrija o vídeo e mostre de novo.
 2. **Guarde a correção em `meu-estilo/regras.md`**, na seção do estilo (ou em "Todos os estilos"), com a data e as palavras de quem pediu: `- Legenda menor, a grande cobria a boca (2026-12-02).`

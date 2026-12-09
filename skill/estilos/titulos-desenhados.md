@@ -1,6 +1,6 @@
 # Estilo Títulos Desenhados
 
-A pessoa fala para a câmera e **o alto da tela ganha um título desenhado para cada trecho**: não um bloco de texto que troca, e sim uma pequena ilustração tipográfica feita para aquela fala. Uma palavra grande em letra condensada de caixa alta, uma frase de passagem em letra manuscrita, a cor tirada do assunto (o laranja de uma marca, o azul de um programa, o verde de um terminal) e desenhos que explicam o que ela diz: um X riscando, uma seta tracejada, uma árvore de pastas que se abre, um calendário virando, o logo de verdade entrando na palavra. Embaixo, uma legenda discreta numa caixinha clara. Fica natural e bonito, e serve para opinião, dica de ferramenta e comparação ("não use isto, use aquilo").
+A pessoa fala para a câmera e **o alto da tela ganha um título desenhado para cada trecho**: não um bloco de texto que troca, e sim uma pequena ilustração tipográfica feita para aquela fala. Uma palavra grande em letra condensada de caixa alta, uma frase de passagem em letra manuscrita, a cor tirada do assunto (o laranja de uma marca, o azul de um programa, o verde de um terminal) e desenhos que explicam o que ela diz: um X riscando, uma seta tracejada, uma árvore de pastas que se abre, um calendário virando, o logo de verdade entrando na palavra. Embaixo, a legenda dela, branca e sem caixa, como no Cortes e Legenda. Fica natural e bonito, e serve para opinião, dica de ferramenta e comparação ("não use isto, use aquilo").
 
 ![O gancho riscado](imagens/titulos-desenhados-1.jpg) ![Os ícones entrando na palavra](imagens/titulos-desenhados-2.jpg) ![A troca com a seta](imagens/titulos-desenhados-3.jpg) ![A árvore de pastas](imagens/titulos-desenhados-4.jpg)
 
@@ -23,8 +23,10 @@ Nos exemplos, o vídeo é "ainda usando o Claude no navegador?": cinco títulos 
 | **Cor do assunto** | A palavra grande na cor da coisa de que se fala: o laranja da marca citada, o azul do programa, o verde do terminal, o amarelo da pasta, o vermelho do erro. A cor da marca da pessoa entra quando o assunto é ela. Branco para o resto |
 | **Desenhos que explicam** | X vermelho riscado à mão em dois traços (o errado), sublinhado, seta tracejada em arco (a troca), chave que junta uma lista, árvore de pastas que se abre (organização), calendário de destacar que vira até o mês (tempo), estrelinhas piscando em volta do que é bom |
 | **Logos e ícones de verdade** | O ícone real de cada ferramenta citada, entrando na palavra que a nomeia (ver "Ícones") |
-| **Respiro** | **De 30 a 40% do vídeo sem título.** O trecho que repete uma ideia já mostrada ("mas não usa no navegador", logo depois do título que já riscou o navegador) fica só com a legenda. Encher todos os trechos cansa |
-| **Legenda** | Caixinha clara e arredondada (`leg-pilula`), branca translúcida, em Poppins Bold 50 px, de 2 a 4 palavras; a palavra falada fica escura e as que vêm ficam cinza, acendendo em sequência. Mantém o "?" e o "!" do fim. **Abaixo da barba e do queixo**, mesmo que entre um pouco na faixa de baixo que o Instagram cobre, sem encostar na borda |
+| **Respiro** | **De 20 a 25% do vídeo sem título** (Rafaela, 2026-12-09: "mostrar mais gráficos e elementos visuais"). O trecho que repete uma ideia já mostrada fica só com a legenda. Encher todos os trechos cansa |
+| **Cada título com um desenho** | Nenhum título é só palavra: cada um leva pelo menos um desenho que explica a fala (o corpo, o coração, os pulmões, o relógio, a seta, o balão, o X, as ondas) (Rafaela, 2026-12-09) |
+| **Variação de ângulo** | Zoom em corte seco, como se houvesse uma segunda câmara: a cada 2 ou 3 frases, alterna entre o quadro normal (1.0) e mais perto (1.10 a 1.15), sempre na troca de frase. Ver "Como montar" (Rafaela, 2026-12-09: "variações de ângulo para causar mais movimento") |
+| **Legenda** | **A mesma do Cortes e Legenda** (`leg-frase`): branca, Poppins Bold 54 px, contorno escuro fino, **sem caixa**, a frase inteira de uma vez, de 2 a 4 palavras. Mantém o "?" e o "!" do fim. **Abaixo do queixo**, sem encostar na borda. A caixinha branca (`leg-pilula`) não se usa: "não gosto dele" (Rafaela, 2026-12-09) |
 
 ### O tamanho dos títulos
 
@@ -114,17 +116,21 @@ A marca continua sendo da empresa: use o logo só para citar a ferramenta de que
    ```
 
    com `DE` e `ATE` em segundos, pegando a frase inteira em volta do número (uns 2 a 4 s). Ele ouve o trecho de novo, acha cada palavra no som (o número por extenso: "dois mil e vinte e seis"), mostra o antes e o depois, a energia do áudio com o começo de cada palavra marcado, e grava o `palavras.json` (o original fica em `palavras.antes-do-retempo.json`). `--so-mostrar` só mostra. Confira na energia que a palavra começa onde a barra sobe.
-3. Divida a fala em trechos de ideia (3 a 6 s). Escolha os que ganham título e **deixe de 30 a 40% do vídeo sem título**. Para cada título, decida o desenho (ver acima) e escreva o `movimento.md`.
+3. Divida a fala em trechos de ideia (3 a 6 s). Escolha os que ganham título e **deixe de 20 a 25% do vídeo sem título**. Para cada título, decida o desenho (ver acima) e escreva o `movimento.md`.
 4. Crie um arquivo por título em `.projetos/NOME/animacoes/`, com `<!--#inclui td-base.css-->` no `<style>` e `<!--#inclui td-base.js-->` no `<script>`. Os exemplos são o vídeo inteiro: `td-gancho.html`, `td-icones.html`, `td-troca.html`, `td-arvore.html` e `td-calendario.html`. Leia, pegue o nível de acabamento **e o tamanho**, e desenhe os títulos do seu vídeo: **não copie**. A camada ocupa a tela toda em largura e as peças ficam em pixels da tela.
 5. No `roteiro.json`:
 
 ```json
 {
-  "legenda": { "modo": "karaoke", "classe": "leg-pilula", "x": 0, "largura": 1080, "y": 1552,
-               "caracteres": 20, "quebra_virgula": true, "juntas": ["VS Code", "Claude Code"] },
+  "legenda": { "classe": "leg-frase", "modo": "karaoke", "caracteres": 22, "sem_ponta_curta": true, "quebra_virgula": true,
+               "x": 90, "largura": 900, "y": 1552, "juntas": ["Terapia SER"] },
+  "css": ".leg-frase { font-family: var(--f-caixinha), sans-serif; font-weight: 700; font-size: 54px; line-height: 1.15; color: #fff; -webkit-text-stroke: 7px rgba(0,0,0,.82); paint-order: stroke fill; text-shadow: 0 2px 12px rgba(0,0,0,.35); } .leg-frase .leg-futura { opacity: 1; color: #fff; }",
   "efeitos": { "ganho": -8 },
   "camadas": [
     { "tipo": "bloco", "arquivo": "td-sombra.html", "de": 0, "ate": 99, "x": 0, "y": 0, "largura": 1080, "atras": true, "som": false },
+    { "tipo": "zoom", "em": 0, "escala": 1.0 },
+    { "tipo": "zoom", "em": "@PALAVRA", "escala": 1.12, "dura": 0 },
+    { "tipo": "zoom", "em": "@OUTRA", "escala": 1.0, "dura": 0 },
     { "tipo": "bloco", "arquivo": "gancho.html", "de": 0, "ate": "@Cara-0.07", "x": 0, "y": 0, "largura": 1080,
       "legenda_fica": true, "som": false,
       "rotulos": ["se você ainda usa o", "Claude", "no navegador?"],
@@ -134,7 +140,8 @@ A marca continua sendo da empresa: use o logo só para citar a ferramenta de que
 }
 ```
 
-   - **O `y` da legenda é o topo da caixinha** (a caixinha tem uns 90 px de altura). Ponha o topo logo abaixo do queixo e da barba: comece em 1.552 e confira no quadro; se o queixo descer mais, desça (até uns 1.610, para a base não passar de 1.700).
+   - **O `y` da legenda é o topo da frase.** Ponha logo abaixo do queixo: comece em 1.552 e confira no quadro; se o queixo descer mais, desça (até uns 1.610, para a base não passar de 1.700).
+   - **O zoom (a variação de ângulo):** sempre em corte seco (`"dura": 0`), no começo de uma frase (`"em": "@primeira palavra"`), nunca no meio dela. Alterne 1.0 e 1.10 a 1.15 a cada 2 ou 3 frases; nunca dois iguais seguidos. O zoom mexe só no vídeo (e no alto escurecido): os títulos e a legenda ficam parados. Mais perto, o queixo desce: confira nos quadros do zoom que a legenda não cobre a boca, e, se cobrir, use 1.10 ou desça a legenda nesse vídeo. O zoom não tem som.
    - A legenda troca de frase no ponto, na vírgula (`"quebra_virgula"`) e na pausa da fala (mais de 0,3 s; mude com `"pausa"`): duas frases nunca dividem uma caixinha, mesmo sem ponto na transcrição.
    - `"juntas"`: nomes de duas palavras que a legenda não pode partir.
    - Cada título com `"legenda_fica": true` (senão a legenda desce para baixo dele) e `"som": false` (os efeitos vão em `"sons"`).
@@ -157,7 +164,8 @@ Ela anda o vídeo a cada 0,2 s com a animação correndo e mede cada título: **
 |---|---|
 | A legenda está fora da boca e da barba? | O topo da caixinha abaixo do queixo (o comando não vê a boca) |
 | Entrou na hora? | Cada peça na palavra que a nomeia, não antes; número e ano acertados com o `retempo` |
-| Tem respiro? | De 30 a 40% do vídeo sem título (some os trechos vazios) |
+| Tem respiro? | De 20 a 25% do vídeo sem título (some os trechos vazios), e cada título com um desenho |
+| O ângulo varia? | Um zoom em corte seco a cada 2 ou 3 frases, na troca de frase; a legenda fora da boca também nos quadros mais perto |
 | Cada título é diferente do anterior e explica a fala? | Formato e desenho variam; nenhum parece molde; a ideia está no grande, não num detalhe |
 | Os princípios aparecem nos quadros? | Antecipação na palavra grande, arco e achatar no logo, conjunto em sequência, algo vivo até a saída (pela tabela do [guia de animação](../referencias/animacoes.md#conferir-antes-de-mostrar)) |
 | Nada cortado nem ilegível? | Palavra grande inteira (sem quebrar linha), manuscrita com sombra, contraste sobre o degradê |
@@ -167,7 +175,6 @@ Ela anda o vídeo a cada 0,2 s com a animação correndo e mede cada título: **
 
 | Aviso | Por que aparece |
 |---|---|
-| `contrast_aa_failure` | As palavras cinza da legenda, que ainda vão ser faladas: cinza de propósito |
 | `line_unread` | A legenda troca no ritmo da fala |
 | `duplicate_audio_track` | Vários efeitos na mesma trilha |
 | `nested_structure_needs_subcomposition`, `timeline_track_too_dense`, `composition_file_too_large` | Vêm do jeito que o `montar` junta as animações e a legenda num arquivo só |
@@ -187,6 +194,8 @@ Teste de 2026-11-26, no corte "Bruxismo, a raiva que ficou calada" (16 s), aguar
 - **Vídeo completo** (2026-11-26, aguardando a opinião do Vitório): "Se o sintoma falasse" (44 s), seis títulos e três respiros (o aviso "autoanálise, não consulta", o "é mais estranha" e a pergunta repetida). 3 PERGUNTAS com o 3 enorme; QUANDO? com um relógio que se desenha e gira; PRIMEIRA VEZ com a seta tracejada voltando para trás; FALASSE dentro de um balão de fala; "fechem os olhos" com o olho fechado, 3 SEGUNDOS e uma barra que enche; OUVIR com ondas de som dos dois lados. A linha à mão de cima fica em 180 px; o que fica embaixo do título, até uns 530 px (o cabelo chega a 540 quando ela se inclina). Efeito que cai numa pausa da fala (o whoosh do QUANDO?) sobressai: baixe mais 6.
 
 ## O que já foi corrigido neste estilo
+
+- **Pedido da Rafaela (2026-12-09), depois do vídeo "carro":** legenda sem a caixinha branca (a do Cortes e Legenda), mais desenhos (respiro de 20 a 25% e um desenho em cada título) e variação de ângulo (zoom em corte seco). **A tela dividida com cenas de bastidores não entra neste estilo:** é outro layout (o do Metade) e precisa de imagens gravadas por ela; se quiser, vira um estilo novo, a partir de um vídeo de referência e com as cenas que ela mandar.
 
 - **Legenda abaixo da barba**, não em cima: em cima da barba ela fica estranha, mesmo sem cobrir a boca. Vale descer até entrar um pouco na faixa de baixo que o Instagram cobre.
 - **Sem parede livre acima da cabeça, o vídeo desce** (`abrir-topo`). Com pouco espaço, o título apertava contra o cabelo; trocar de estilo por isso não pode (Vitório, 2026-12-09).
