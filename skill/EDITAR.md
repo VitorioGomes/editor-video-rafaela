@@ -19,7 +19,7 @@ Quem opera pode ser o Vitório (que fez o editor) ou alguém da equipa da Rafael
 - Fale simples, em frases curtas, sem nome de arquivo nem de comando quando não for preciso.
 - **Não pergunte nada para editar.** Tudo o que precisa saber da Rafaela já está neste roteiro, e cada estilo já vem com fontes, cores e jeito de editar. Quem opera só põe o bruto em `brutos/` e pede para editar: você decide tudo, entrega a versão e quem opera corrige o que quiser. A única pergunta que existe é a da placa NVIDIA (ver "Instalar"), e só quando o `verificar` pedir.
 - Antes de algo demorado (instalar, baixar o modelo, recortar a Rafaela do fundo), diga quanto tempo leva.
-- Nada sai do computador. Antes de qualquer serviço online ou pago, peça o sim.
+- Nada sai do computador. Antes de qualquer serviço online ou pago, peça o sim. A exceção são as buscas de cenas reais do Metade (Pexels, Wikimedia Commons e PubMed): estão liberadas, porque só sai o texto da busca.
 
 ## O texto na tela
 
@@ -142,6 +142,8 @@ Crie `.projetos/NOME/`. Tudo do vídeo fica ali; para quem opera, só vão a ver
 - **Títulos Desenhados** ([titulos-desenhados.md](estilos/titulos-desenhados.md)): quando o vídeo tem trechos bem marcados, cada um com uma ideia que vira um título com desenho ("não é ansiedade, é o corpo a pedir ajuda", "3 sinais de..."). Precisa de parede livre acima da cabeça.
 - **Metade** ([metade.md](estilos/metade.md)): quando ela explica um processo, um método ou as etapas de algo, e o painel em cima mostra isso. Ela fica na metade de baixo, sem recorte do fundo.
 - **Um estilo dela**, de `meu-estilo/estilos/`, quando o vídeo pede o que ele faz.
+
+**No Metade, as cenas reais** (Rafaela, 2026-12-09): quando ela fala de uma história, de outra pessoa ou de um estudo, a metade de cima mostra a coisa real (vídeo, foto, o artigo). Ver "Cenas reais" no [metade.md](estilos/metade.md). Só o texto da busca sai do computador, nunca o vídeo dela.
 
 **O estilo pedido é o estilo entregue. Nunca troque de estilo por causa da gravação** (Vitório, 2026-12-09: um vídeo pedido nos Títulos Desenhados saiu no Cortes e Legenda porque não havia espaço acima da cabeça, "isso não pode acontecer"). Sem espaço para o título (Yap e Títulos Desenhados), **o vídeo desce e o topo vira a parede desfocada**, como nos cortes de live. Depois do `cortar`:
 

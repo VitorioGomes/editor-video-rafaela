@@ -22,6 +22,56 @@ Um painel ocupa a metade de cima da tela e a Rafaela fica embaixo. No painel, as
 - **Nada parado:** depois de entrar, algo continua se mexendo (a prancheta andando, um cartão que respira devagar, um contador). Cada cena sai em fade curto (`"sai": .18`).
 - **No pedido final:** "comenta X" mostra a caixa de comentário com a palavra sendo digitada.
 
+## Cenas reais
+
+**Pedido da Rafaela (2026-12-09):** quando a fala remete a algo de fora (uma história, uma situação do dia a dia, outra pessoa, um estudo), a metade de cima mostra **a coisa real**, não um cartão desenhado. "Se eu falar de uma pessoa, quero imagens dela." O resto do vídeo continua com os cartões do estilo.
+
+| A fala | O que vai em cima | De onde vem |
+|---|---|---|
+| Um estudo, uma pesquisa ("estudos mostram que...") | Um cartão do estilo com o título do artigo (traduzido para português de Portugal, com o original pequeno embaixo), a revista e o ano | `cenas.py artigo`, no PubMed |
+| Uma figura pública (atleta, artista, alguém conhecido) | Foto dela, com o crédito pequeno no canto | `cenas.py pessoa`, no Wikimedia Commons, só licença livre |
+| Uma cena ou situação (no carro, no trabalho, a noite sem dormir) | Vídeo real da cena; sem vídeo bom, foto | `cenas.py video` e `cenas.py foto`, no Pexels |
+| Uma pessoa comum (uma paciente, a mãe, uma amiga) | **Nunca foto de alguém real.** Uma cena genérica que represente a situação, sem rosto reconhecível que pareça ser a pessoa, ou um cartão desenhado | Pexels, ou cartão |
+
+**Como buscar:**
+
+```
+python .ferramenta/extras/cenas.py video "woman driving at night" --saida .projetos/NOME/cenas
+python .ferramenta/extras/cenas.py foto "woman lying awake in bed" --saida .projetos/NOME/cenas
+python .ferramenta/extras/cenas.py pessoa "Cristiano Ronaldo" --saida .projetos/NOME/cenas
+python .ferramenta/extras/cenas.py artigo "bruxism emotional stress" --saida .projetos/NOME/cenas
+```
+
+- **Busque em inglês, com o concreto:** o lugar, o objeto, a ação ("woman crying in car", não "tristeza"). Os candidatos saem em `cenas/candidatos/`, com um quadro de cada.
+- **Olhe cada candidato antes de escolher.** A cena tem de bater com a fala; o banco devolve muita coisa genérica. Nenhum serve: busque de novo, com outras palavras, até duas vezes. Ainda nada: use um cartão do estilo e diga na entrega qual cena ficou sem imagem, para a Laís mandar uma, se quiser.
+- **Pessoa:** confira que é a pessoa certa (vem estátua, cartaz, outra pessoa com o mesmo nome). Sem foto livre, cartão com o nome. **Foto do Google, de notícia ou do Instagram, não**: tem dono.
+- **Artigo:** só o estudo que diz o que ela disse. Ela não citou estudo, não ponha estudo.
+- Tudo o que entra fica no `cenas/fontes.md`, com o link e a licença.
+
+**Como montar:**
+
+1. Prepare cada escolhida no tamanho da metade de cima, com a duração da cena:
+
+   ```
+   python .ferramenta/extras/cenas.py preparar .projetos/NOME/cenas/candidatos/v2.mp4 .projetos/NOME/cenas/carro.mp4 --dura 4.2 --de 1.5
+   python .ferramenta/extras/cenas.py preparar .projetos/NOME/cenas/candidatos/p1.jpg .projetos/NOME/cenas/ronaldo.mp4 --dura 3.5 --credito "Foto: Ludovic Péron / CC BY-SA 3.0"
+   ```
+
+   Sai um vídeo de 1080 x 852, sem som (a foto ganha um zoom lento). **O crédito que o `fontes.md` pede vai sempre** no `--credito`.
+2. No `roteiro.json`, uma camada `tela` por cena, por cima do painel, com `"som": "whoosh-fast-soft"` e `"ganho"` baixo (o tom dela é calmo):
+
+   ```json
+   { "tipo": "tela", "src": "cenas/carro.mp4", "de": "@carro", "ate": "@chegou", "x": 0, "y": 0, "largura": 1080 }
+   ```
+
+   A cena entra na palavra que a nomeia e fica enquanto ela fala dela (de 2 a 6 s). O painel continua por baixo, e o fio colorido da borda aparece embaixo da cena.
+3. O artigo é um cartão do estilo (`mm-base.css`), com a etiqueta "ESTUDO", o título grande, a revista e o ano, como as outras cenas.
+4. Nos quadros, confira que a cena bate com a fala e que o crédito se lê.
+
+**A Laís confere.** Se uma cena ficar ruim, ela pede para trocar ("troca a cena do carro por outra") ou manda o vídeo ou a foto que quer, que entra no lugar (copie para `cenas/` e prepare igual).
+
+**Chave do Pexels:** grátis, em https://www.pexels.com/api/ (conta, depois "Your API key"). Vai no `.env` da pasta do editor, numa linha: `PEXELS_API_KEY=...`. Sem a chave, o `video` e o `foto` avisam; o `pessoa` e o `artigo` funcionam sem chave.
+
 ## Som
 
 Clique nos cartões, whoosh em cada troca de cena, um pop no destaque. Os efeitos abaixo do padrão: o tom dela é calmo (`"efeitos": {"ganho": -10}`).
