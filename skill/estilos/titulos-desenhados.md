@@ -8,7 +8,7 @@ Nos exemplos, o vídeo é "ainda usando o Claude no navegador?": cinco títulos 
 
 ## Gravação
 
-- **Parede livre acima da cabeça.** O título mora entre uns 230 e 600 px do alto (num vídeo de 1920). Com a cabeça alta no quadro, o título encolhe e passa perto do cabelo. Enquadre de peito para cima, com um palmo de parede acima da cabeça. Isto é o que mais pesa no estilo: no vídeo de exemplo, o cabelo chegava a 530 px no fim e apertou o último título.
+- **Parede livre acima da cabeça.** O título mora entre uns 230 e 600 px do alto (num vídeo de 1920). Com a cabeça alta no quadro, o título encolhe e passa perto do cabelo. Enquadre de peito para cima, com um palmo de parede acima da cabeça. **Gravado sem esse espaço, o estilo continua o mesmo: o vídeo desce** com o `abrir-topo` (ver "Qual estilo" no `EDITAR.md`) e os títulos ficam no alto escurecido. Nunca troque de estilo por isso (Vitório, 2026-12-09).
 - **Câmera fixa, um take**, falando para a lente. Gesto grande conta junto (as mãos, os braços abertos), porque a tela não troca.
 - Parede clara ou escura serve: o alto é escurecido na edição.
 
@@ -189,7 +189,7 @@ Teste de 2026-11-26, no corte "Bruxismo, a raiva que ficou calada" (16 s), aguar
 ## O que já foi corrigido neste estilo
 
 - **Legenda abaixo da barba**, não em cima: em cima da barba ela fica estranha, mesmo sem cobrir a boca. Vale descer até entrar um pouco na faixa de baixo que o Instagram cobre.
-- **Parede livre acima da cabeça na gravação.** Com pouco espaço, o título aperta contra o cabelo; a gravação é que se ajusta ao estilo, não o contrário.
+- **Sem parede livre acima da cabeça, o vídeo desce** (`abrir-topo`). Com pouco espaço, o título apertava contra o cabelo; trocar de estilo por isso não pode (Vitório, 2026-12-09).
 - **Títulos grandes:** num teste, os títulos saíram menores e mais tímidos que os do vídeo aprovado, e uma barra de endereço com "claude.ai" ficou ilegível. Daí a régua de tamanho e o comando `titulos`.
 - **Efeitos baixos:** no volume padrão, os pops ficavam de 8 a 11 dB acima da voz.
 - **Notas da escada curtas:** com o som inteiro, uma nota soava por cima da seguinte.

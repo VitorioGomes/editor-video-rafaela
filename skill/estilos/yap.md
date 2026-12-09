@@ -6,7 +6,7 @@ A pessoa fala para a câmera e **o topo da tela resume cada ideia**: um título 
 
 ## Gravação
 
-- Olhando e falando para a câmera, de peito para cima, com **espaço livre acima da cabeça** (é ali que o título mora).
+- Olhando e falando para a câmera, de peito para cima, com **espaço livre acima da cabeça** (é ali que o título mora). Gravado sem esse espaço, o vídeo desce com o `abrir-topo` (ver "Qual estilo" no `EDITAR.md`); nunca troque de estilo por isso (Vitório, 2026-12-09).
 - Câmera parada, vídeo em pé. Fundo simples: uma parede, uma estante discreta.
 
 ## Na tela

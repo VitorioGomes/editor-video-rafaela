@@ -143,11 +143,19 @@ Crie `.projetos/NOME/`. Tudo do vídeo fica ali; para quem opera, só vão a ver
 - **Metade** ([metade.md](estilos/metade.md)): quando ela explica um processo, um método ou as etapas de algo, e o painel em cima mostra isso. Ela fica na metade de baixo, sem recorte do fundo.
 - **Um estilo dela**, de `meu-estilo/estilos/`, quando o vídeo pede o que ele faz.
 
-Se a gravação não deixa espaço para o estilo pedido (a cabeça muito alta no quadro), não pergunte: edite no Cortes e Legenda e diga, junto da entrega, porquê e como gravar da próxima vez. O estilo não se molda a uma gravação errada. **A exceção é o corte de live**, que não dá para gravar de novo: nos estilos com título, o vídeo desce e o topo vira a parede desfocada (ver [cortes-de-live.md](referencias/cortes-de-live.md)).
+**O estilo pedido é o estilo entregue. Nunca troque de estilo por causa da gravação** (Vitório, 2026-12-09: um vídeo pedido nos Títulos Desenhados saiu no Cortes e Legenda porque não havia espaço acima da cabeça, "isso não pode acontecer"). Sem espaço para o título (Yap e Títulos Desenhados), **o vídeo desce e o topo vira a parede desfocada**, como nos cortes de live. Depois do `cortar`:
+
+```
+python .ferramenta/extras/live.py abrir-topo .projetos/NOME/corte/base.mp4 .projetos/NOME/corte/base-topo.mp4 --px 400
+```
+
+O `--px` é quanto o vídeo desce: tire um quadro do `base.mp4` no momento em que a cabeça dela fica mais alta e escolha o `--px` para o alto do cabelo ficar abaixo de uns 620 px no Títulos Desenhados (o título mora entre 180 e 600) e abaixo de uns 520 px no Yap. Comece em 400; com a cabeça muito alta, até uns 600 (sai mais peito embaixo, e a legenda continua abaixo do queixo). Monte, rode o `titulos` e o `renderizar` com o `base-topo.mp4` no lugar do `base.mp4` (o `palavras.json` é o mesmo). Nos quadros, confira o topo: se o cabelo dela tocava o alto do quadro original, a parede desfocada fica escura; nos Títulos Desenhados o alto escurecido cobre, no Yap use o véu claro do [cortes-de-live.md](referencias/cortes-de-live.md).
+
+Não peça para gravar de novo e não avise como gravar junto da entrega: entregue o vídeo no estilo pedido. O Metade já desce o vídeo pelo próprio guia.
 
 ### Como gravar para cada estilo
 
-**Quando disserem que ela vai gravar um vídeo num estilo** (ou perguntarem como gravar), diga antes, em poucas linhas (Vitório, 2026-11-26):
+**Só quando perguntarem como gravar** para um estilo, diga, em poucas linhas (Vitório, 2026-11-26). Gravar assim deixa o vídeo melhor, mas não é condição: sem espaço, o vídeo desce (ver acima).
 
 - **Cortes e Legenda:** como ela já grava. Telemóvel em pé, rosto perto, olhando para a câmara.
 - **Yap e Títulos Desenhados:** telemóvel em pé e parado (apoiado, não na mão), **com espaço livre acima da cabeça**, uns dois palmos de parede: é ali que o título fica. Parede lisa ajuda.
