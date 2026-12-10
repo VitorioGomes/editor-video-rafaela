@@ -30,8 +30,8 @@ Um painel ocupa a metade de cima da tela e a Rafaela fica embaixo. No painel, as
 |---|---|---|
 | Um estudo, uma pesquisa ("estudos mostram que...") | Um cartão do estilo com o título do artigo (traduzido para português de Portugal, com o original pequeno embaixo), a revista e o ano | `cenas.py artigo`, no PubMed |
 | Uma figura pública (atleta, artista, alguém conhecido) | Foto dela, com o crédito pequeno no canto | `cenas.py pessoa`, no Wikimedia Commons, só licença livre |
-| Uma cena ou situação (no carro, no trabalho, a noite sem dormir) | Vídeo real da cena; sem vídeo bom, foto | `cenas.py video` e `cenas.py foto`, no Pexels |
-| Uma pessoa comum (uma paciente, a mãe, uma amiga) | **Nunca foto de alguém real.** Uma cena genérica que represente a situação, sem rosto reconhecível que pareça ser a pessoa, ou um cartão desenhado | Pexels, ou cartão |
+| Uma cena ou situação (no carro, no trabalho, a noite sem dormir) | Vídeo real da cena; sem vídeo bom, foto | `cenas.py video` e `cenas.py foto`, no Pixabay |
+| Uma pessoa comum (uma paciente, a mãe, uma amiga) | **Nunca foto de alguém real.** Uma cena genérica que represente a situação, sem rosto reconhecível que pareça ser a pessoa, ou um cartão desenhado | Pixabay, ou cartão |
 
 **Como buscar:**
 
@@ -70,7 +70,7 @@ python .ferramenta/extras/cenas.py artigo "bruxism emotional stress" --saida .pr
 
 **A Laís confere.** Se uma cena ficar ruim, ela pede para trocar ("troca a cena do carro por outra") ou manda o vídeo ou a foto que quer, que entra no lugar (copie para `cenas/` e prepare igual).
 
-**Chave do Pexels:** grátis, em https://www.pexels.com/api/ (conta, depois "Your API key"). Vai no `.env` da pasta do editor, numa linha: `PEXELS_API_KEY=...`. Sem a chave, o `video` e o `foto` avisam; o `pessoa` e o `artigo` funcionam sem chave.
+**Chave do Pixabay:** grátis e na hora. Crie a conta em https://pixabay.com , entre em https://pixabay.com/api/docs/ e copie o código que aparece em `key`. Vai no `.env` da pasta do editor, numa linha: `PIXABAY_API_KEY=...`. Quem já tem uma chave do Pexels pode pôr `PEXELS_API_KEY=...`, que ele usa no lugar (o Pexels pausou as chaves novas em 2026-09). Sem chave, o `video` e o `foto` avisam; o `pessoa` e o `artigo` funcionam sem chave.
 
 ## Som
 

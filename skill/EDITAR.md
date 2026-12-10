@@ -19,7 +19,7 @@ Quem opera pode ser o Vitório (que fez o editor) ou alguém da equipa da Rafael
 - Fale simples, em frases curtas, sem nome de arquivo nem de comando quando não for preciso.
 - **Não pergunte nada para editar.** Tudo o que precisa saber da Rafaela já está neste roteiro, e cada estilo já vem com fontes, cores e jeito de editar. Quem opera só põe o bruto em `brutos/` e pede para editar: você decide tudo, entrega a versão e quem opera corrige o que quiser. A única pergunta que existe é a da placa NVIDIA (ver "Instalar"), e só quando o `verificar` pedir.
 - Antes de algo demorado (instalar, baixar o modelo, recortar a Rafaela do fundo), diga quanto tempo leva.
-- Nada sai do computador. Antes de qualquer serviço online ou pago, peça o sim. A exceção são as buscas de cenas reais do Metade (Pexels, Wikimedia Commons e PubMed): estão liberadas, porque só sai o texto da busca.
+- Nada sai do computador. Antes de qualquer serviço online ou pago, peça o sim. A exceção são as buscas de cenas reais do Metade (Pixabay ou Pexels, Wikimedia Commons e PubMed): estão liberadas, porque só sai o texto da busca.
 
 ## O texto na tela
 

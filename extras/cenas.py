@@ -6,7 +6,8 @@
   python .ferramenta/extras/cenas.py artigo "chronic stress bruxism" --saida .projetos/NOME/cenas
   python .ferramenta/extras/cenas.py preparar .projetos/NOME/cenas/candidatos/v2.mp4 .projetos/NOME/cenas/carro.mp4 --dura 4.2 [--de 1.5] [--credito "Foto: ..."]
 
-video, foto  busca no Pexels (precisa da chave grátis PEXELS_API_KEY no .env da pasta do editor). Busque em inglês:
+video, foto  busca no Pixabay (chave grátis PIXABAY_API_KEY no .env da pasta do editor) ou, se houver a chave
+             PEXELS_API_KEY, no Pexels (que pausou as chaves novas em 2026-09). Busque em inglês:
              acha muito mais. Baixa uns candidatos em candidatos/ e um quadro de cada (vN.jpg, fN.jpg) para escolher
              olhando. Cada um vai para o fontes.md, com o link e o autor.
 pessoa       foto de uma figura pública no Wikimedia Commons, só com licença livre (domínio público, CC0, CC BY,
@@ -57,17 +58,25 @@ def rodar(cmd: list[str]) -> None:
         sys.exit(f"Falhou: {' '.join(cmd[:3])}...\n{r.stderr[-1500:]}")
 
 
-def chave_pexels() -> str:
-    chave = os.environ.get("PEXELS_API_KEY", "")
+def ler_chave(nome: str) -> str:
+    chave = os.environ.get(nome, "")
     env = Path.cwd() / ".env"
     if not chave and env.exists():
         for linha in env.read_text(encoding="utf-8").splitlines():
-            if linha.strip().startswith("PEXELS_API_KEY="):
+            if linha.strip().startswith(nome + "="):
                 chave = linha.split("=", 1)[1].strip().strip('"').strip("'")
-    if not chave:
-        sys.exit("Falta a chave do Pexels. Crie uma conta grátis em https://www.pexels.com/api/ , copie a chave e "
-                 "grave no .env da pasta do editor:  PEXELS_API_KEY=...   (o .env não vai para o backup)")
     return chave
+
+
+def banco() -> tuple[str, str]:
+    """O Pexels, se houver chave (ele pausou as chaves novas em 2026-09); senão o Pixabay."""
+    if ler_chave("PEXELS_API_KEY"):
+        return "pexels", ler_chave("PEXELS_API_KEY")
+    if ler_chave("PIXABAY_API_KEY"):
+        return "pixabay", ler_chave("PIXABAY_API_KEY")
+    sys.exit("Falta a chave do Pixabay. Crie uma conta grátis em https://pixabay.com , entre em "
+             "https://pixabay.com/api/docs/ e copie a chave que aparece em \"key\". Grave no .env da pasta do editor:  "
+             "PIXABAY_API_KEY=...   (o .env não vai para o backup)")
 
 
 def anotar(saida: Path, linha: str) -> None:
@@ -84,8 +93,49 @@ def quadro(entrada: Path, destino: Path, instante: float = 1.0) -> None:
            "-vf", "scale=480:-2", str(destino)])
 
 
+def video_pixabay(consulta: str, saida: Path, n: int, chave: str) -> None:
+    url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
+        {"key": chave, "q": consulta, "per_page": max(3, n * 3), "safesearch": "true"})
+    hits = [h for h in pedir_json(url).get("hits", [])
+            if h["videos"].get("medium", {}).get("width", 0) > h["videos"].get("medium", {}).get("height", 1)][:n]
+    cand = saida / "candidatos"
+    ja = len(list(cand.glob("v*.mp4"))) if cand.exists() else 0
+    if not hits:
+        print(f"Nada para \"{consulta}\". Tente outras palavras, em inglês e concretas (o objeto, o lugar, a ação).")
+        return
+    for k, h in enumerate(hits, start=ja + 1):
+        f = h["videos"].get("large") if h["videos"].get("large", {}).get("url") else h["videos"]["medium"]
+        destino = cand / f"v{k}.mp4"
+        baixar(f["url"], destino)
+        quadro(destino, cand / f"v{k}.jpg", min(1.0, h.get("duration", 2) / 2))
+        anotar(saida, f"- v{k}.mp4: \"{consulta}\", {h['duration']} s, {f['width']}x{f['height']}, "
+                      f"vídeo de {h['user']} no Pixabay ({h['pageURL']}), licença do Pixabay (uso livre)")
+        print(f"v{k}.mp4  {h['duration']:>3} s  {f['width']}x{f['height']}  {h['pageURL']}")
+    print(f"\nOlhe os quadros (vN.jpg) em {cand} antes de escolher. Nenhum bom: busque de novo com outras palavras.")
+
+
+def foto_pixabay(consulta: str, saida: Path, n: int, chave: str) -> None:
+    url = "https://pixabay.com/api/?" + urllib.parse.urlencode(
+        {"key": chave, "q": consulta, "per_page": max(3, n), "image_type": "photo", "orientation": "horizontal",
+         "safesearch": "true"})
+    hits = pedir_json(url).get("hits", [])[:n]
+    cand = saida / "candidatos"
+    ja = len(list(cand.glob("f*.jpg"))) if cand.exists() else 0
+    if not hits:
+        print(f"Nada para \"{consulta}\". Tente outras palavras, em inglês.")
+        return
+    for k, h in enumerate(hits, start=ja + 1):
+        baixar(h["largeImageURL"], cand / f"f{k}.jpg")
+        anotar(saida, f"- f{k}.jpg: \"{consulta}\", foto de {h['user']} no Pixabay ({h['pageURL']}), "
+                      f"licença do Pixabay (uso livre)")
+        print(f"f{k}.jpg  {h['imageWidth']}x{h['imageHeight']}  {h['pageURL']}")
+    print(f"\nOlhe as fotos em {cand} antes de escolher.")
+
+
 def video(consulta: str, saida: Path, n: int) -> None:
-    chave = chave_pexels()
+    qual, chave = banco()
+    if qual == "pixabay":
+        return video_pixabay(consulta, saida, n, chave)
     url = "https://api.pexels.com/videos/search?" + urllib.parse.urlencode(
         {"query": consulta, "per_page": n, "size": "medium", "orientation": "landscape"})
     dados = pedir_json(url, {"Authorization": chave})
@@ -111,7 +161,9 @@ def video(consulta: str, saida: Path, n: int) -> None:
 
 
 def foto(consulta: str, saida: Path, n: int) -> None:
-    chave = chave_pexels()
+    qual, chave = banco()
+    if qual == "pixabay":
+        return foto_pixabay(consulta, saida, n, chave)
     url = "https://api.pexels.com/v1/search?" + urllib.parse.urlencode({"query": consulta, "per_page": n, "orientation": "landscape"})
     dados = pedir_json(url, {"Authorization": chave})
     cand = saida / "candidatos"
